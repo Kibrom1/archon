@@ -1,0 +1,4 @@
+
+This code creates a simple `reverseArray` function that reverses an array of numbers. The `tsconfig.json` file sets up the configuration for the TypeScript compiler, and the `package.json` file contains the script to build the project. The tests are written in `reversal.test.ts` using Jest. The code is modular, follows modern best practices, and is written in TypeScript.
+
+To run the code, navigate to the project root directory and execute the following commands:
