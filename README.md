@@ -182,15 +182,23 @@ generic_builder_ts/
 
 ## 🧩 OpenClaw Integration
 
-Archon integrates with the [OpenClaw Gateway](https://openclaw.ai) for tool access (web search, canvas, file system, etc.).
+Archon relies heavily on the [OpenClaw Gateway](https://openclaw.ai) which provides the runtime environments and tools for the AI agents (e.g., `file_system`, `shell` for testing, and `web_search`).
 
-Start the gateway:
+### 1. Start the Gateway
+If you have OpenClaw installed locally:
 ```bash
 cd /path/to/openclaw
 docker compose up -d
 ```
 
-The agents (Architect, Coder, Tester) are registered in `~/.openclaw/openclaw.json` and visible in the OpenClaw Dashboard at [http://localhost:18789/agents](http://localhost:18789/agents).
+### 2. Generate an API Token
+1. Open the OpenClaw dashboard at [http://localhost:18789](http://localhost:18789).
+2. Navigate to **API Keys** or **Settings** to generate a new token.
+3. Paste this token into your `.env` file as `OPENCLAW_TOKEN`.
+
+### 3. Agent Registration
+Archon expects the `Architect`, `Coder`, and `Tester` agents to be registered with the gateway.
+Ensure your `~/.openclaw/openclaw.json` config (or your OpenClaw database) contains definitions for these agents so they can access their tools. You can verify they are active under the **Agents** tab in the OpenClaw dashboard.
 
 ---
 
